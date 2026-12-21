@@ -1,5 +1,5 @@
 'use strict';
-/* Mapas de lluvia: comparador, crecidas animadas, mosaico de años y franja histórica. Datos en lluvia-datos.js y crecida-AAAA.js */
+/* Mapas de lluvia: comparador, crecidas animadas y mosaico de años. Datos en lluvia-datos.js y crecida-AAAA.js */
 (()=>{
 const L=window.LLUVIA;if(!L)return;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -140,23 +140,4 @@ if(M){
   pick('2008')},'300px');
 }
 
-/* 4. Franja: 28 años de un vistazo */
-const F=$('#franja');
-if(F){
- const cv=$('canvas',F),ys=Object.keys(L.cin),tip=$('#franjaTxt'),base=tip.innerHTML,PK={1998:125,2014:197,2016:9,2019:152};let hot=null;
- const cl=v=>{let c=0;while(c<9&&v>=LIM[c+1])c++;return COL[c]};
- const draw=()=>{const w=cv.clientWidth;if(!w)return;const dpr=Math.min(devicePixelRatio||1,3),rh=w<500?11:14,lb=w<500?34:44,top=20,H=top+rh*ys.length;cv.style.height=H+'px';cv.width=w*dpr;cv.height=H*dpr;
-  const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);const cw=(w-lb)/73;c.font=(w<500?10:12)+'px DM,Arial,sans-serif';c.fillStyle='#435d6e';
-  for(let m=0;m<12;m++)c.fillText(w<500?MES[m][0].toUpperCase():MES[m],lb+((Date.UTC(2001,m,1)-Date.UTC(2001,0,1))/DAY/365)*(w-lb)+2,12);
-  ys.forEach((y,r)=>{const Y=top+r*rh;c.fillStyle=y==='2026'?'#102f45':'#5a7281';c.font=(y==='2026'?'bold ':'')+(w<500?10:12)+'px DM,Arial,sans-serif';c.fillText(y,0,Y+rh-3);
-   L.cin[y].forEach((v,j)=>{c.fillStyle=v==null?'#f3f6f8':cl(v);c.fillRect(lb+j*cw,Y,cw+.5,rh-1.5)});
-   if(PK[y]!=null){c.beginPath();c.arc(lb+PK[y]/365*(w-lb),Y+rh/2-.7,rh<13?3.4:4.4,0,7);c.fillStyle='#e8622c';c.fill();c.lineWidth=1.5;c.strokeStyle='#fff';c.stroke()}});
-  if(hot){c.strokeStyle='#e8622c';c.lineWidth=2;c.strokeRect(lb+hot[1]*cw-1,top+hot[0]*rh-1,cw+2,rh)}
-  F._g={lb,top,rh,cw}};
- const mv=e=>{const r=cv.getBoundingClientRect(),{lb,top,rh,cw}=F._g,j=Math.floor((e.clientX-r.left-lb)/cw),i=Math.floor((e.clientY-r.top-top)/rh);
-  if(j<0||j>72||i<0||i>=ys.length){hot=null;tip.innerHTML=base;draw();return}
-  hot=[i,j];const y=+ys[i],v=L.cin[y][j],z=y===2026&&j===69?day('2026-12-15'):new Date(Date.UTC(y,0,5*j+5,12));tip.innerHTML=`<b>${span(add(z,-14),z)}</b> · `+(v==null?'sin datos':`<b>${v} mm</b> de promedio en la cuenca`);draw()};
- cv.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',mv);cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hot=null;tip.innerHTML=base;draw()}});
- new ResizeObserver(draw).observe(F);document.fonts&&document.fonts.ready.then(draw);
-}
 })();

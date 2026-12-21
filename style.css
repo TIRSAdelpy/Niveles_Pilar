@@ -346,7 +346,7 @@ button.rainrow[aria-pressed=true] .rbar i{background:#16748e}
 .pctl input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0008}.pctl input::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff}
 .peli button:focus-visible,.pctl input:focus-visible{outline:3px solid #ffd9a8;outline-offset:3px}
 .rainlegend.dark .rlticks,.rainlegend.dark small{color:#a9c6d3}
-.mosaic{margin-top:44px}.moshead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}.moshead h3,.franja h3{font-size:1.3rem}.moshead p,.franja p{margin-top:4px;color:var(--slate)}
+.mosaic{margin-top:44px}.moshead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}.moshead h3{font-size:1.3rem}.moshead p{margin-top:4px;color:var(--slate)}
 .mosgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;margin-top:18px;align-items:start}
 .mostxt{margin-top:12px;font-size:.93rem;color:var(--slate);min-height:3.1em}.mostxt b{color:var(--ink)}
 .mos{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
@@ -355,7 +355,6 @@ button.mo{cursor:pointer}button.mo:hover{background:#eef6f9}button.mo:hover canv
 .mo[aria-pressed=true]{border-color:#08678e;background:#eef6f9}.mo.now{background:#25335f;color:#fff}
 .mo canvas{display:block;width:100%;aspect-ratio:1049.1/1052;margin-bottom:5px;transition:transform .2s}
 .mo b{display:block;font-size:.9rem}.mo small{font-size:.76rem;color:var(--slate);white-space:nowrap}.mo.now small{color:#d3dcf2}
-.franja{margin-top:44px}.franja p{min-height:3.1em;max-width:91ch}.franja p b{color:var(--ink)}.franja canvas{display:block;width:100%;margin-top:8px;touch-action:pan-y;cursor:crosshair}
 
 /* Equipo */
 .team{padding:34px 0;background:#f3f7fa}.team h2{font-size:1.4rem}
@@ -366,3 +365,13 @@ button.mo{cursor:pointer}button.mo:hover{background:#eef6f9}button.mo:hover canv
 .peli{margin-inline:-4.5vw;border-radius:0;padding:18px 4.5vw 22px}.ptabs button{padding-inline:4px;font-size:.88rem}.mos{grid-template-columns:repeat(4,1fr)}.moshead .tabs{width:100%}.swtag{font-size:.8rem;padding:5px 9px}.pl{font-size:.7rem}.pl.Pilar{font-size:.85rem}#peliNivel text{font-size:21px}#peliNivel .pkt{font-size:22px}.pctl button{min-width:128px}.team ul{display:grid}.swbtns button{font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){.rbar i{transition:none}.swmap canvas.in,.swmap .swline span:after{animation:none!important}}
 @media print{.rbar i,.rlbar i{print-color-adjust:exact}.swbtns,.swline,.pctl,.swhint{display:none!important}}
+
+/* Encabezado: logos centrados arriba, índice debajo */
+header .head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:auto;padding-top:14px}
+header .brand{grid-column:2;grid-row:1;margin:0;justify-content:center}
+header .tools{grid-column:3;grid-row:1;justify-self:end}
+header .head #menu{display:none!important}
+header .head nav,header .head nav.open{grid-column:1/-1;grid-row:2;position:static;display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(16px,3vw,40px);width:auto;margin-top:12px;padding:6px 0;box-shadow:none;border-top:1px solid var(--line)}
+header .head nav a{padding:8px 0;border:0;font-size:1rem}
+@media(max-width:655px){header .head nav,header .head nav.open{gap:0 20px}header .head nav a{padding:7px 0;font-size:.93rem}}
+@media print{header .head nav{display:none!important}}
