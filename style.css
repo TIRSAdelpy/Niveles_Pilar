@@ -263,26 +263,59 @@ footer{padding-block:25px}.foot>div{gap:10px}
 }
 @media print{.preds i,.icLegend i{print-color-adjust:exact}}
 
+/* Cuenca: mapa sobre el contorno de Paraguay */
+.mapbox svg{max-height:none}
+.neigh path{fill:#f6f8f4;stroke:#cfded8;stroke-width:1}
+.land{stroke:#b9d6c9;stroke-width:1}
+.flow path.rpy{stroke:#2889b1;stroke-width:7}.flow path.rpil{stroke:#b07d3e;stroke-width:4.5}.flow path.rteb{stroke:#218579;stroke-width:4.5}.flow path.rpar{stroke:#1a6b9b;stroke-width:10}
+.cnames{fill:#7f9a93;font-size:11px;letter-spacing:.14em;font-weight:bold}
+.upstream{fill:#2889b1;font-size:13px;font-weight:bold}
+.flowText .minor{font-size:13px;fill:#4c6878;font-weight:normal}.pins .minorpin{fill:#4c6878}
+.rnames text:nth-child(2){fill:#8a5a22}.rnames text:nth-child(3){fill:#17675e}
+.causes article.cpy{border-color:#2889b1}.causes article.cpil{border-color:#b07d3e}.causes article.cteb{border-color:#218579}.causes article.cpar{border-color:#1a6b9b}
+
 /* Lluvia en la cuenca */
 .rain{padding:39px 0;border-bottom:1px solid var(--line)}
 .rain h2{font-size:clamp(1.6rem,2.3vw,2rem);margin-top:6px}
 .rain>p{margin-top:12px;max-width:91ch}
-.rainbars{display:grid;gap:9px;margin:22px 0 26px;max-width:860px}
-.rainrow{display:grid;grid-template-columns:minmax(150px,200px) 1fr minmax(120px,150px);align-items:center;gap:14px;font-size:.95rem;color:var(--slate)}
-.rlabel b{color:var(--ink);margin-right:6px}
-.rbar{height:16px;background:#eef4f7;border-radius:3px;overflow:hidden}
-.rbar i{display:block;height:100%;background:#3a9db0;border-radius:3px}
-.rainrow.now .rbar i{background:#25335f}
-.rainrow.now .rlabel,.rainrow.now .rval{color:var(--ink)}
-.rval small{display:block;font-size:.8rem;color:var(--slate)}
-.rainmap{margin:0;border:1px solid var(--line);border-radius:8px;background:#fafcfd;overflow:hidden}
-.rainmap a{display:block;overflow-x:auto}
-.rainmap img{display:block;width:100%;height:auto;min-width:640px}
-.rainmap figcaption{padding:10px 14px;font-size:.86rem;color:var(--slate);border-top:1px solid var(--line)}
-.raingrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:26px 0 8px}
+.rainapp{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,440px);gap:36px;margin-top:24px;align-items:start}
+.rain .tabs{flex-wrap:wrap}
+.zonetext{margin-top:10px;font-size:.9rem;color:var(--slate)}
+.rainbars{display:grid;gap:4px;margin:16px 0 14px}
+.rainrow{display:grid;grid-template-columns:minmax(150px,190px) 1fr minmax(104px,124px);align-items:center;gap:12px;font:inherit;font-size:.93rem;color:var(--slate);text-align:left;background:none;border:1px solid transparent;border-radius:8px;padding:7px 8px;width:100%}
+button.rainrow{cursor:pointer}button.rainrow:hover{background:#f1f7f9}
+button.rainrow[aria-pressed=true]{background:#eef6f9;border-color:#9fcadb}
+button.rainrow[aria-pressed=true] .rbar i{background:#16748e}
+.rlabel b{color:var(--ink);margin-right:5px}
+.rbar{height:14px;background:#eef4f7;border-radius:3px;overflow:hidden}
+.rbar i{display:block;height:100%;width:0;background:#73c3cc;border-radius:3px;transition:width .45s ease}
+.rainrow.now .rbar i{background:#25335f}.rainrow.now{color:var(--ink)}
+.rval small{display:block;font-size:.78rem;color:var(--slate)}
+.rainsum{background:var(--paper,#f5f9fb);border-left:3px solid #25335f;padding:11px 14px;border-radius:0 8px 8px 0;font-size:.98rem}
+.insets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;max-width:460px}
+.insets figure{margin:0}.insets img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line)}
+.insets figcaption{font-size:.8rem;color:var(--slate);margin-top:5px}
+.swipe{margin:0}
+.swipebox{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f5f5f5;touch-action:pan-y;user-select:none}
+.swipebox img{display:block;width:100%;height:auto}
+.swipetop{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.swipeline{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px #10304733;pointer-events:none}
+.swipeline span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#fff;color:var(--ink);font-weight:bold;font-size:15px;display:grid;place-items:center;box-shadow:0 2px 8px #10304740}
+.swipetag{position:absolute;top:10px;padding:3px 9px;border-radius:5px;font-size:.82rem;font-weight:bold;background:#ffffffe6;color:var(--ink);pointer-events:none}
+.swipetag.left{left:10px}.swipetag.right{right:10px;background:#25335f;color:#fff}
+#swipeRange{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.swipebox:has(#swipeRange:focus-visible){outline:3px solid #0a77a6;outline-offset:2px}
+.rainlegend{margin-top:12px}
+.rlbar{display:flex;height:10px;border-radius:2px;overflow:hidden}.rlbar i{flex:1}
+.rlticks{display:flex;justify-content:space-between;font-size:.72rem;color:var(--slate);margin-top:3px}
+.rainlegend small{display:block;font-size:.74rem;color:var(--slate);text-align:right}
+.swipe figcaption{font-size:.84rem;color:var(--slate);margin-top:8px}
+.raingrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:30px 0 8px}
 .raingrid h3{font-size:1.08rem;color:var(--ink)}
 .raingrid p{margin-top:6px}
 .rain details{margin-top:18px}
+@media(max-width:900px){.rainapp{grid-template-columns:1fr;gap:26px}.swipe{max-width:480px;width:100%;margin:auto}}
 @media(max-width:810px){.rain{padding:30px 0}.raingrid{grid-template-columns:1fr;gap:16px}}
-@media(max-width:560px){.rain{padding-block:25px}.rainrow{grid-template-columns:1fr auto;gap:4px 10px;font-size:.9rem}.rbar{grid-column:1/-1;grid-row:2}.rval{text-align:right}.rval small{display:inline;margin-left:6px}}
-@media print{.rain{break-inside:avoid}.rbar i{print-color-adjust:exact}.rainmap img{min-width:0}}
+@media(max-width:560px){.rain{padding-block:25px}.rain .tabs{display:flex}.rain .tabs button{flex:1;font-size:.8rem;padding-inline:6px;white-space:normal}.rainrow{grid-template-columns:1fr auto;gap:4px 10px;font-size:.9rem}.rbar{grid-column:1/-1;grid-row:2}.rval{text-align:right}.rval small{display:inline;margin-left:6px}}
+@media(prefers-reduced-motion:reduce){.rbar i{transition:none}}
+@media print{.rain{break-inside:avoid}.rbar i,.rlbar i{print-color-adjust:exact}#swipeRange,.swipeline{display:none}}
