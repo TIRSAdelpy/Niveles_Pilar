@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es-PY">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Río Paraguay en Pilar · 21 de diciembre de 2026 | CPI-CTC-TIRSA S.A.</title>
+<meta name="description" content="Nivel en el puerto de Pilar, evolución del río Paraguay y previsión orientativa del 22 al 24 de diciembre de 2026. Datos de la DMH y análisis de CPI-CTC-TIRSA S.A.">
+<meta name="theme-color" content="#075e89">
+<meta property="og:title" content="Río Paraguay en Pilar · CPI-CTC-TIRSA S.A.">
+<meta property="og:description" content="La escala marcó 8,47 m. Consultá la evolución del río y la previsión para el 22, 23 y 24 de diciembre.">
+<meta property="og:image" content="https://tirsadelpy.github.io/Niveles_Pilar/pilar.webp">
+<link rel="preload" href="pilar.webp" as="image"><link rel="preload" href="bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="niveles.js"></script><script defer src="app.js"></script>
+</head>
+<body id="inicio">
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+<symbol id="shareIcon" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="12" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h1m3 0h1m3 0h1M7 17h1m3 0h1"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.2"/></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M2 7q2.5-3 5 0t5 0 5 0 5 0M2 12q2.5-3 5 0t5 0 5 0 5 0M2 17q2.5-3 5 0t5 0 5 0 5 0"/></symbol>
+<symbol id="trend" viewBox="0 0 24 24"><path d="m2 17 7-7 4 4 9-9m-7 0h7v7"/></symbol>
+<symbol id="pic" viewBox="0 0 24 24"><rect x="3" y="3" rx="3" width="18" height="18"/><path d="m3 17 5-5 4 4 4-5 5 5"/><circle cx="10" cy="8" r="1.5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+</svg>
+<a class="skip" href="#nivel">Ir al nivel del río</a>
+<header><div class="wrap head">
+<a href="#inicio" class="brand" aria-label="CPI-CTC-TIRSA S.A., inicio"><img id="cpi" src="cpi.webp" alt="Centro Paraguayo de Ingenieros"><span class="ctcbox"><img id="ctc" src="ctc.webp" alt="CTC"></span><img id="logo" src="tirsa.webp" alt="TIRSA S.A."></a>
+<nav id="nav" aria-label="Secciones"><a href="#evolucion">Nivel y previsión</a><a href="#historica">Crecida de 1983</a><a href="#cuenca">La cuenca</a><a href="#datos">Fuentes y previsión</a></nav>
+<div class="tools"><button class="action" id="share" aria-label="Compartir"><svg class="ico"><use href="#shareIcon"/></svg>Compartir</button><button id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+</div></header>
+<aside class="older" hidden id="past"><div class="wrap">Estás viendo el informe del 21 de diciembre de 2026. <a href="https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086255">Consultá la última lectura de la DMH</a>.</div></aside>
+<main>
+<section class="hero" id="nivel"><div class="wrap"><div class="heroText">
+<div class="date"><time datetime="2026-12-21">21 de diciembre de 2026</time><span>Ñeembucú, Paraguay</span></div>
+<h1>Río Paraguay en Pilar</h1>
+<div class="reading"><strong>8,47 <span>m</span></strong><div class="changes"><div><svg class="ico"><use href="#trend"/></svg><b>+19 cm</b> en 24 horas</div><div><svg class="ico"><use href="#trend"/></svg><b>+1,44 m</b> en 7 días</div></div></div>
+<p>El río sigue subiendo, pero cada vez más despacio.</p>
+<div class="source">Nivel observado en el puerto de Pilar · DMH</div>
+</div><div class="photo"><img src="pilar.webp" id="landscape" alt="Vista aérea de la ciudad de Pilar y su defensa costera" fetchpriority="high"></div></div></section>
+<div class="wrap mainbody">
+<div class="panels">
+<section class="panel" id="evolucion">
+<div class="plothead"><h2>Evolución del nivel</h2><div class="tabs" aria-label="Período del gráfico" role="group"><button data-period="7" aria-pressed="true">7 días</button><button data-period="14" aria-pressed="false">14 días</button><button data-period="30" aria-pressed="false">30 días</button><button data-period="1" aria-pressed="false" title="Ampliar la previsión del 22 al 24 de diciembre">Previsión</button></div></div>
+<div class="legend"><span>Observado</span><span>Estimado</span><div class="icLegend" title="Intervalos de confianza del ajuste">IC <i class="ci50"></i>50 % <i class="ci80"></i>80 % <i class="ci95"></i>95 %</div><label class="compare"><input type="checkbox" id="compare" checked><i></i>Crecida 1982–83</label></div>
+<div class="plot" id="plot">
+<svg id="chart" aria-label="Nivel diario en metros. Usá las flechas del teclado para consultar cada día." tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="9" aria-valuenow="6"></svg><div class="tip" id="tip" hidden></div>
+</div>
+<noscript>El nivel pasó de 7,03 m el 14 de diciembre a 8,47 m el 21. Para ver la curva interactiva, activá JavaScript.</noscript>
+<div class="graphfoot"><span id="dates">15 al 24 de diciembre de 2026</span><button class="link" id="viewTable">Ver tabla</button></div><p class="vs" id="vs">El 21 de diciembre de 1982, Pilar marcaba <b>8,49 m</b> y el nivel bajaba. El mismo día de 2026 marcó <b>8,47 m</b> y seguía subiendo.</p>
+</section>
+<section class="panel forecast" id="prevision"><div class="forecasthead"><h2>Próximos 3 días</h2></div>
+<p>El río podría seguir subiendo. Todavía no se sabe cuándo alcanzará su punto más alto.</p>
+<table class="preds" aria-label="Nivel estimado e intervalos de confianza en metros"><thead><tr><th scope="col">Metros</th><th scope="col">22 dic</th><th scope="col">23 dic</th><th scope="col">24 dic</th></tr></thead>
+<tbody><tr class="estimate"><th scope="row">Nivel</th><td>8,68</td><td>8,91</td><td>9,15</td></tr>
+<tr><th scope="row"><i class="ci50"></i>IC 50 %</th><td>8,67–8,69</td><td>8,87–8,91</td><td>9,06–9,16</td></tr>
+<tr><th scope="row"><i class="ci80"></i>IC 80 %</th><td>8,66–8,70</td><td>8,84–8,94</td><td>9,01–9,20</td></tr>
+<tr><th scope="row"><i class="ci95"></i>IC 95 %</th><td>8,65–8,71</td><td>8,81–8,96</td><td>8,93–9,25</td></tr>
+</tbody></table>
+<p class="hint"><b>¿Cómo leer las franjas?</b> Los intervalos de confianza (IC) muestran cuánto cambia la estimación al repetir el ajuste. La franja oscura reúne el 50 % central de los resultados. Las más claras abarcan el 80 % y el 95 %. El nivel real puede quedar fuera de las tres.</p>
+<a class="link" href="#confianza">¿Qué tan precisa es la previsión?</a></section>
+</div>
+<div class="publicnote"><svg class="ico"><use href="#info"/></svg><div>Estas estimaciones no son alertas oficiales. Para tomar decisiones de seguridad, consultá los <a href="https://www.meteorologia.gov.py/">avisos de la DMH</a> y seguí las indicaciones de las autoridades locales.</div></div>
+<section class="historic" id="historica"><div class="plothead"><div><div class="kicker">Registro histórico de Pilar</div><h2>La crecida de 1983</h2></div><div class="tabs" aria-label="Período histórico" role="group"><button data-history="all" aria-pressed="true">Todo el año</button><button data-history="peak" aria-pressed="false">Mayo y junio</button></div></div>
+<p>El <b>29 y 30 de mayo</b> el río alcanzó <b>10,05 m</b>, la mayor altura de la serie de Pilar desde 1932. La curva reconstruye lo que pasó ese año. No anticipa el pico de la crecida actual.</p>
+<div class="historyBox"><svg id="historyChart" role="slider" tabindex="0" aria-label="Nivel diario observado en 1983. Usá las flechas del teclado para cambiar la fecha." aria-valuemin="1" aria-valuemax="365" aria-valuenow="149"></svg><div class="tip" id="htip" hidden></div></div>
+<div class="graphfoot"><span id="histText">365 lecturas diarias · enero a diciembre de 1983</span><a class="link" href="crecida-1983.csv" download>Descargar serie histórica</a></div>
+</section>
+<section class="explain" aria-labelledby="understand"><div><span class="kicker">La lectura del puerto</span><h2 id="understand">¿Qué significan los 8,47 metros?</h2>
+<p>Es la altura que marca la regla de medición del puerto de Pilar. Cada puerto tiene su propio punto de referencia. Esta cifra por sí sola no indica la profundidad del río ni cuánto podría inundarse una calle.</p></div>
+<div class="speeds"><h3>¿Está bajando el río?</h3><p>El nivel aún aumenta. Lo que disminuyó fue la suba diaria.</p>
+<div class="step"><span>19 dic</span><i></i><b>+29 cm</b></div><div class="step"><span>20 dic</span><i></i><b>+24 cm</b></div><div class="step"><span>21 dic</span><i></i><b>+19 cm</b></div>
+</div></section>
+<section id="cuenca" class="basin"><div class="coast"><div class="basinIntro"><span class="kicker">La cuenca</span><h2>¿Qué influye en Pilar?</h2><p>Puede subir el río aunque no llueva en la ciudad. Importa lo que ocurre tanto aguas arriba como cerca de la confluencia con el Paraná.</p></div><img src="costa.webp" loading="lazy" alt="Tramo de la defensa costera y ribera de Pilar visto desde el aire"></div>
+<div class="rivers">
+<div class="mapbox"><svg id="diagram" viewBox="0 0 440 328" role="img" aria-label="Esquema desde Asunción hacia el sur. El Paraguay recibe al Tebicuary antes de Pilar y se une con el Paraná después de Pilar.">
+<path class="land" d="M40 0H458V286C343 244 343 296 260 272S213 266 186 281C142 280 166 270 162 235S175 164 173 142 126 117 145 84 155 70 160 45Q166 20 141 0Z"/>
+<g class="flow" fill="none" stroke-linecap="round">
+<path d="M142 -4C184 44 117 73 143 104S206 114 171 177 199 249 156 282Q142 300 157 337"/>
+<path d="M458 86C416 102 390 72 340 107S290 132 249 126 210 144 181 153"/>
+<path d="M451 271C412 281 390 251 347 270S267 299 223 274Q197 256 156 282Q142 300 157 337"/></g>
+<g class="flowText"><text x="176" y="29">Asunción</text><text x="44" y="96">Alberdi</text><text x="266" y="77">Villa Florida</text><text x="180" y="236" class="pname">Pilar</text><text x="259" y="242">Paso de Patria</text></g>
+<g class="rnames"><text x="23" y="173">Río Paraguay</text><text x="285" y="159">Río Tebicuary</text><text x="264" y="311">Río Paraná</text></g>
+<g class="pins"><circle cx="156" cy="24" r="5"/><circle cx="136" cy="91" r="5"/><circle cx="339" cy="108" r="5"/><circle cx="241" cy="282" r="5"/><circle cx="164" cy="229" r="12" stroke="none" fill="#ffdb92"/><circle cx="164" cy="229" r="7" fill="#9c4903"/></g></svg>
+<div class="caption">Esquema de los ríos y estaciones, sin escala geográfica</div></div>
+<div class="causes">
+<article><h3>Río Paraguay</h3><p>Asunción y Alberdi están aguas arriba. Sus lecturas ayudan a seguir el avance de una crecida hacia Pilar.</p></article>
+<article><h3>Río Tebicuary</h3><p>Desemboca en el Paraguay antes de llegar a Pilar. Un aumento de su caudal puede sumar agua a este tramo.</p></article>
+<article><h3>Río Paraná</h3><p>Se une con el Paraguay aguas abajo de Pilar. Cuando el Paraná está alto, puede dificultar la salida del agua del Paraguay. Este efecto se conoce como remanso.</p></article>
+</div></div>
+<details><summary>¿Cómo cambiaron las cinco estaciones?</summary>
+<div class="detailsbody"><p>Variación en las 48 horas que terminaron el 21 de diciembre. Cada nivel se mide respecto del cero de su propia escala.</p><div class="tablewrap">
+<table><thead><tr><th>Estación</th><th>19 dic</th><th>21 dic</th><th>Cambio</th></tr></thead><tbody>
+<tr><td>Pilar</td><td>8,04 m</td><td>8,47 m</td><td>+43 cm</td></tr><tr><td>Alberdi</td><td>8,60 m</td><td>9,10 m</td><td>+50 cm</td></tr><tr><td>Asunción</td><td>8,07 m</td><td>8,50 m</td><td>+43 cm</td></tr><tr><td>Villa Florida</td><td>5,81 m</td><td>5,79 m</td><td>−2 cm</td></tr><tr><td>Paso de Patria</td><td>8,20 m</td><td>8,62 m</td><td>+42 cm</td></tr>
+</tbody></table></div><p>Las variaciones simultáneas por sí solas no permiten calcular cuántos centímetros aporta cada río a Pilar.</p></div></details>
+<details><summary>¿La lluvia en el Pantanal influye enseguida?</summary><div class="detailsbody"><p>Los humedales del Pantanal almacenan agua y la liberan gradualmente. Pueden pasar meses hasta que se sienta parte del efecto aguas abajo. El plazo cambia con las lluvias, el agua ya almacenada y los aportes de otros ríos. Una tormenta aislada no permite asignar una fecha de llegada a Pilar.</p></div></details>
+<details><summary>¿Y qué podría pasar en enero y febrero de 2027?</summary><div class="detailsbody"><p>El IV Foro Hidroclimático estimó para Pilar un nivel máximo de entre 8,80 y 9,20 m en algún momento del trimestre de diciembre a febrero. Usó los niveles del 10 de diciembre y la crecida de 2015 como referencia.</p><p>El rango puede cambiar. No marca un techo ni una fecha para el pico. Para estimar cada semana de enero y febrero necesitamos conocer cómo evolucionan las lluvias y los caudales en la cuenca.</p><a href="https://www.meteorologia.gov.py/wp-content/uploads/2026/12/INFORME_FINAL_IV_FORO_HIDROCLIMATICO_LUQUE2026-1.pdf#page=4">Consultar el informe del Foro, pág. 4 (PDF)</a></div></details>
+</section>
+<section id="datos" class="methods">
+<span class="kicker">Fuentes y previsión</span><h2 id="confianza">¿Qué tan precisa es la previsión?</h2>
+<p>Con los datos del 15 al 21 de diciembre, el error promedio fue de aproximadamente <strong>5 cm a un día</strong> y <strong>14 cm a tres días</strong>, con siete comparaciones por plazo. El error puede ser mayor durante crecidas extremas.</p>
+<p>El ascenso reciente supera las variaciones usadas para ajustar la previsión. Conviene prestar atención a la tendencia general. Todavía no se incorporan las lluvias pronosticadas.</p>
+<details><summary>¿Cómo se estiman los niveles?</summary><div class="detailsbody"><p>Las estimaciones se basan en los registros históricos y las variaciones recientes de nivel en Pilar, Alberdi, Asunción, Villa Florida y Paso de Patria. El análisis permite anticipar posibles cambios del nivel en Pilar a corto plazo.</p><p>La previsión corresponde al 21 de diciembre de 2026. Su precisión depende de la evolución de la cuenca y de la disponibilidad de nuevas observaciones.</p></div></details>
+<details><summary>¿Qué muestran los intervalos de confianza?</summary><div class="detailsbody"><p>Las franjas del 50 %, 80 % y 95 % reflejan la incertidumbre de la estimación estadística. El nivel real puede quedar fuera de ellas, especialmente durante crecidas extremas.</p><p>Los intervalos se refieren al ajuste del modelo. No representan una garantía ni una probabilidad de que el río permanezca dentro de esas franjas.</p></div></details>
+
+<details><summary>Fuentes de información</summary><div class="detailsbody">
+<p>La Dirección de Meteorología e Hidrología (DMH) publica las observaciones. El equipo de CPI-CTC-TIRSA S.A. elaboró las estimaciones para Pilar con datos hasta el 21 de diciembre de 2026. Esta edición es fija.</p>
+<ul class="resources"><li><a href="https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086255">Escala de Pilar</a></li><li><a href="https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php">Estaciones del Paraguay y del Paraná</a></li><li><a href="https://www.meteorologia.gov.py/nivel-rio/vermas_diario.php?code=2000086260">Estación de Villa Florida</a></li><li><a href="https://www.meteorologia.gov.py/wp-content/uploads/2026/12/INFORME_FINAL_IV_FORO_HIDROCLIMATICO_LUQUE2026-1.pdf#page=4">Perspectiva trimestral del IV Foro Hidroclimático (PDF)</a></li></ul>
+<p>La serie histórica de Pilar incluye registros desde 1932. Las observaciones y las previsiones se identifican por separado en los gráficos.</p>
+</div></details>
+</section>
+</div></main>
+<footer><div class="wrap foot"><div><span>Responsables del informe</span><b>CPI-CTC-TIRSA S.A.</b></div><a href="#inicio">Volver al inicio</a></div></footer>
+<dialog id="tableDialog" aria-labelledby="tableTitle"><div class="dialogbar"><h2 id="tableTitle">Nivel diario en Pilar</h2><button class="close" aria-label="Cerrar">×</button></div><p id="periodText"></p><table><thead><tr><th>Fecha</th><th>Nivel</th><th>Dato</th><th id="thPast">1982</th></tr></thead><tbody id="leveltable"></tbody></table><h3>Previsión e intervalos de confianza</h3><table class="preds" aria-label="Nivel estimado e intervalos de confianza en metros"><thead><tr><th scope="col">Metros</th><th scope="col">22 dic</th><th scope="col">23 dic</th><th scope="col">24 dic</th></tr></thead>
+<tbody><tr class="estimate"><th scope="row">Nivel</th><td>8,68</td><td>8,91</td><td>9,15</td></tr>
+<tr><th scope="row"><i class="ci50"></i>IC 50 %</th><td>8,67–8,69</td><td>8,87–8,91</td><td>9,06–9,16</td></tr>
+<tr><th scope="row"><i class="ci80"></i>IC 80 %</th><td>8,66–8,70</td><td>8,84–8,94</td><td>9,01–9,20</td></tr>
+<tr><th scope="row"><i class="ci95"></i>IC 95 %</th><td>8,65–8,71</td><td>8,81–8,96</td><td>8,93–9,25</td></tr>
+</tbody></table><p>Las franjas reflejan la incertidumbre del ajuste. El nivel real puede quedar fuera de ellas.</p></dialog>
+<dialog id="shareDialog" aria-labelledby="shareTitle"><div class="dialogbar"><h2 id="shareTitle">Compartir informe</h2><button class="close" aria-label="Cerrar">×</button></div>
+<p>Río Paraguay en Pilar · 21 de diciembre de 2026<br>CPI-CTC-TIRSA S.A.</p>
+<button class="action mainbtn" id="copyurl"><svg class="ico"><use href="#copy"/></svg>Copiar enlace</button>
+<button class="action" id="picture"><svg class="ico"><use href="#pic"/></svg>Descargar imagen para redes</button>
+<input hidden id="shareurl" readonly aria-label="Enlace al informe"><div id="notice" role="status"></div>
+</dialog>
+</body></html>
