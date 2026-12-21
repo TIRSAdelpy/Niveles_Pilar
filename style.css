@@ -262,3 +262,27 @@ footer{padding-block:25px}.foot>div{gap:10px}
  #tableDialog .preds i{display:none}
 }
 @media print{.preds i,.icLegend i{print-color-adjust:exact}}
+
+/* Lluvia en la cuenca */
+.rain{padding:39px 0;border-bottom:1px solid var(--line)}
+.rain h2{font-size:clamp(1.6rem,2.3vw,2rem);margin-top:6px}
+.rain>p{margin-top:12px;max-width:91ch}
+.rainbars{display:grid;gap:9px;margin:22px 0 26px;max-width:860px}
+.rainrow{display:grid;grid-template-columns:minmax(150px,200px) 1fr minmax(120px,150px);align-items:center;gap:14px;font-size:.95rem;color:var(--slate)}
+.rlabel b{color:var(--ink);margin-right:6px}
+.rbar{height:16px;background:#eef4f7;border-radius:3px;overflow:hidden}
+.rbar i{display:block;height:100%;background:#3a9db0;border-radius:3px}
+.rainrow.now .rbar i{background:#25335f}
+.rainrow.now .rlabel,.rainrow.now .rval{color:var(--ink)}
+.rval small{display:block;font-size:.8rem;color:var(--slate)}
+.rainmap{margin:0;border:1px solid var(--line);border-radius:8px;background:#fafcfd;overflow:hidden}
+.rainmap a{display:block;overflow-x:auto}
+.rainmap img{display:block;width:100%;height:auto;min-width:640px}
+.rainmap figcaption{padding:10px 14px;font-size:.86rem;color:var(--slate);border-top:1px solid var(--line)}
+.raingrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:26px 0 8px}
+.raingrid h3{font-size:1.08rem;color:var(--ink)}
+.raingrid p{margin-top:6px}
+.rain details{margin-top:18px}
+@media(max-width:810px){.rain{padding:30px 0}.raingrid{grid-template-columns:1fr;gap:16px}}
+@media(max-width:560px){.rain{padding-block:25px}.rainrow{grid-template-columns:1fr auto;gap:4px 10px;font-size:.9rem}.rbar{grid-column:1/-1;grid-row:2}.rval{text-align:right}.rval small{display:inline;margin-left:6px}}
+@media print{.rain{break-inside:avoid}.rbar i{print-color-adjust:exact}.rainmap img{min-width:0}}
