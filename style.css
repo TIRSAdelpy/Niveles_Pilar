@@ -375,3 +375,19 @@ header .head nav,header .head nav.open{grid-column:1/-1;grid-row:2;position:stat
 header .head nav a{padding:8px 0;border:0;font-size:1rem}
 @media(max-width:655px){header .head nav,header .head nav.open{gap:0 20px}header .head nav a{padding:7px 0;font-size:.93rem}}
 @media print{header .head nav{display:none!important}}
+/* ===== Niveles medidos · DMH ===== */
+.dmh{margin-top:22px}.dmh h2{margin-top:6px}.dmhintro{margin:6px 0 18px}
+.dmhgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:14px}
+.dmhcard{display:flex;flex-direction:column;gap:7px;border:1px solid var(--line);border-radius:14px;padding:16px 17px;background:#fff}
+.dmhcard.main{border-color:#8fc0d6;background:#f3fafd}.dmhcard.stale{border-style:dashed;border-color:#e5c58f;background:#fffaf1}.dmhcard.err{border-style:dashed;border-color:#e0a58c;background:#fff6f1}
+.dmhhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.dmhhead h3{font-size:1.1rem}.dmhriver{font-size:.8rem;color:#486577;white-space:nowrap}
+.dmhnow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.dmhnow strong{font-size:2.3rem;color:#005d86;letter-spacing:-.05em;line-height:1.05}.dmhnow strong span{font-size:.55em;letter-spacing:-.03em}
+.dmhdelta{font-weight:700;font-size:.95rem}.dmhdelta.up{color:#006f77}.dmhdelta.down{color:#8a4b12}.dmhdelta.flat{color:#486577}
+.dmhdate{font-size:.88rem;color:#365971}.dmhspark{width:100%;max-width:150px;height:38px;color:#0478a6}.dmhcard.stale .dmhspark,.dmhcard.err .dmhspark{color:#a9843f}
+.dmhlist{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:2px}
+.dmhlist caption{text-align:left;font-size:.78rem;color:#486577;text-transform:uppercase;letter-spacing:.06em;font-weight:700;padding-bottom:4px}
+.dmhlist th{text-align:left;font-weight:700;font-size:.78rem;color:#486577;padding:3px 0;border-bottom:1px solid var(--line)}
+.dmhlist td{padding:4px 0;border-bottom:1px solid #eef3f6}.dmhlist td+td,.dmhlist th+th{text-align:right}.dmhlist tr.first td{font-weight:700;color:var(--ink)}
+.dmhcard .link{margin-top:auto;font-size:.9rem;padding-top:6px}.dmhmsg{font-size:.9rem}.dmhmsg.warn{color:#8a4b12;font-weight:700}.dmhmeta{font-size:.84rem;margin-top:14px;color:#486577}
+@media(max-width:560px){.dmhgrid{grid-template-columns:1fr}}
+@media print{.dmhgrid{grid-template-columns:repeat(2,1fr)}.dmhcard{break-inside:avoid}}
