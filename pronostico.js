@@ -1,6 +1,11 @@
 'use strict';
 /* Datos automáticos: directo del repositorio (ver datos.js); si no, del sitio. */
 const traer = p => window.DATOS ? DATOS.fetch(p, {cache: 'no-cache'}) : fetch(p, {cache: 'no-cache'});
+/* Fecha de hoy en Paraguay (AAAA-MM-DD). La corrida del CHC trae 16 días desde su emisión:
+   si la última corrida publicada es de días atrás, la página arranca en HOY dentro de esa corrida
+   (y no en su primer día, que ya pasó). */
+const hoyPY = () => new Date().toLocaleDateString('en-CA', {timeZone: 'America/Asuncion'});
+const desdeHoy = dias => { const h = hoyPY(), i = dias.indexOf(h); return i >= 0 ? i : (dias.length && h < dias[0] ? 0 : dias.length); };
 /* Sección "Lluvia prevista" (CHIRPS-GEFS).
    Izquierda: mapa de calles (Esri) con la lluvia de cada celda de 5 km, animada día por día.
    Derecha: pestañas Para Pilar / Para Paraguay, con los mm de cada día y una animación de lluvia
@@ -15,12 +20,14 @@ const traer = p => window.DATOS ? DATOS.fetch(p, {cache: 'no-cache'}) : fetch(p,
  const n1 = v => v == null ? '–' : v.toFixed(1).replace('.', ',');
  traer('data/pronostico_lluvia.json').then(r => r.ok ? r.json() : null).then(p => {
   if (!p || !p.cuenca) return;
-  const d = p.dias.slice(0, 10), v = p.cuenca.diario.slice(0, 10);
+  const o = desdeHoy(p.dias), d = p.dias.slice(o, o + 10), v = p.cuenca.diario.slice(o, o + 10);
+  if (d.length < 2) return;
+  const z = d.length - 1, total = v.reduce((s, x) => s + (x || 0), 0);
   let k = 0;
   for (let i = 1; i < v.length - 1; i++) if ((v[i] || 0) + (v[i + 1] || 0) > (v[k] || 0) + (v[k + 1] || 0)) k = i;
   const a = d[0].slice(0, 4), em = p.emision.split('-');
-  card.querySelector('#rpPeriodo').textContent = f(d[0]) + '–' + f(d[9]) + ' ' + d[9].slice(0, 4) + ' · CHIRPS3-GEFS';
-  card.querySelector('#rpValor').textContent = n1(p.cuenca.acum['10']);
+  card.querySelector('#rpPeriodo').textContent = f(d[0]) + '–' + f(d[z]) + ' ' + d[z].slice(0, 4) + ' · CHIRPS3-GEFS';
+  card.querySelector('#rpValor').textContent = n1(total);
   card.querySelector('#rpTexto').innerHTML = 'El ' + f(d[k]) + ' y ' + f(d[k + 1]) + ' concentran <b>' + n1((v[k] || 0) + (v[k + 1] || 0)) + ' mm</b>.';
   card.querySelector('#rpTabla').innerHTML = d.map((x, i) => '<tr><th scope="row">' + f(x) + '</th><td>' + n1(v[i]) + '</td></tr>').join('');
   const l = card.querySelector('#rpCorrida');
@@ -41,7 +48,7 @@ const traer = p => window.DATOS ? DATOS.fetch(p, {cache: 'no-cache'}) : fetch(p,
  const PASO_MS = 1300, REFRESCO_MS = 30 * 60 * 1000;
  const PILAR = [-26.86, -58.30];
  const reducir = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
- const RANGO = {pilar: [0, 6], paraguay: [0, 6]};
+ let O = 0, F = 6, HOY = 0;   // días que se muestran (índices dentro de la corrida) y cuál es hoy
  const PY = [[-27.7, -62.8], [-19.2, -54.1]];
 
  const iso2d = iso => new Date(iso + 'T12:00:00Z');
@@ -50,7 +57,23 @@ const traer = p => window.DATOS ? DATOS.fetch(p, {cache: 'no-cache'}) : fetch(p,
  const fDiaC = iso => DIAC[iso2d(iso).getUTCDay()];
  const mm = v => v == null ? '–' : v < 10 ? v.toFixed(1).replace('.', ',') : String(Math.round(v));
  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
- const etiqueta = i => i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : null;
+ const etiqueta = i => i === HOY ? 'Hoy' : i === HOY + 1 ? 'Mañana' : null;
+ // Ubica hoy dentro de la corrida. Devuelve true si cambió la ventana (por ejemplo, pasó la medianoche).
+ function ventana() {
+  const o = desdeHoy(P.dias), f = Math.min(P.dias.length - 1, o + 6);
+  const cambio = o !== O || f !== F;
+  O = o; F = f; HOY = P.dias[o] === hoyPY() ? o : -1;
+  return cambio;
+ }
+ // Total y comparación con lo normal para los días que se muestran (no para los primeros 7 de la corrida).
+ function semana(b) {
+  const tot = b.diario.slice(O, F + 1).reduce((s, x) => s + (x || 0), 0);
+  const nor = F - O === 6 ? b.normal['7'] : null;
+  const pct = nor && nor > 0.5 ? Math.round(tot / nor * 100) : null, dif = nor == null ? null : tot - nor;
+  const clase = nor == null ? null : dif >= 25 && (pct == null || pct >= 175) ? 'muy_alta' : dif >= 10 && (pct == null || pct >= 125) ? 'alta'
+   : dif <= -10 && pct != null && pct <= 60 ? 'baja' : 'normal';
+  return {tot, clase, pct};
+ }
 
  let P = null, N = null, G = null, dia = 0, timer = null, tab = 'pilar';
  const DEC = new Float32Array(256);
@@ -146,11 +169,12 @@ const traer = p => window.DATOS ? DATOS.fetch(p, {cache: 'no-cache'}) : fetch(p,
  const btn = $('#pronPlay'), ticks = $('#pronTicks');
  const serieTab = () => tab === 'paraguay' && P.paraguay ? P.paraguay : P.cuenca;
  function dibujarTicks() {
-  const N7 = RANGO[tab][1] + 1, v = serieTab().diario.slice(0, N7), mx = Math.max(1, ...v.map(x => x || 0));
+  const v = serieTab().diario, mx = Math.max(1, ...v.slice(O, F + 1).map(x => x || 0));
   ticks.innerHTML = '';
-  P.dias.slice(0, N7).forEach((iso, i) => {
+  P.dias.forEach((iso, i) => {
+   if (i < O || i > F) return;
    const b = document.createElement('button');
-   b.type = 'button'; b.innerHTML = '<i></i>';
+   b.type = 'button'; b.innerHTML = '<i></i>'; b.dataset.d = i;
    b.setAttribute('aria-label', cap(fDia(iso)) + ' ' + fCorta(iso) + ': ' + mm(v[i]) + ' mm en promedio');
    b.firstChild.style.height = Math.max(10, (v[i] || 0) / mx * 100) + '%';
    b.addEventListener('click', () => { pausar(); irA(i); });
@@ -160,9 +184,9 @@ const traer = p => window.DATOS ? DATOS.fetch(p, {cache: 'no-cache'}) : fetch(p,
  function irA(i) {
   dia = i;
   pintar(dia);
-  const [ini, fin] = RANGO[tab];
-  ticks.querySelectorAll('button').forEach((b, k) => {
-   b.classList.toggle('now', k === i); b.classList.toggle('past', k < i); b.classList.toggle('fuera', k < ini || k > fin);
+  ticks.querySelectorAll('button').forEach(b => {
+   const k = +b.dataset.d;
+   b.classList.toggle('now', k === i); b.classList.toggle('past', k < i);
   });
   const iso = P.dias[i], et = etiqueta(i);
   $('#pronCuando').textContent = cap(fDia(iso)) + ' ' + fCorta(iso) + (et ? ' · ' + et : '');
@@ -171,8 +195,7 @@ const traer = p => window.DATOS ? DATOS.fetch(p, {cache: 'no-cache'}) : fetch(p,
   lluvia.objetivo(tab === 'pilar' ? (P.pilar.diario[i] || 0) : ((P.paraguay || P.cuenca).diario[i] || 0));
  }
  function siguiente() {
-  const [ini, fin] = RANGO[tab];
-  irA(dia < ini || dia >= fin ? ini : dia + 1);
+  irA(dia < O || dia >= F ? O : dia + 1);
  }
  function reproducir() {
   if (timer || !G) return;
@@ -258,11 +281,10 @@ const traer = p => window.DATOS ? DATOS.fetch(p, {cache: 'no-cache'}) : fetch(p,
    else mapa.flyToBounds(PY, {padding: [10, 10], duration: reducir ? 0 : 1.2});
   }
   dibujarTicks();
-  irA(RANGO[id][0]);
+  irA(O);
   if (!reducir && aLaVista()) { pausar(); reproducir(); }
  }
- function titulo(b, n) {
-  const cl = b.clase[String(n)];
+ function titulo(cl) {
   if (cl === 'muy_alta') return 'Semana muy lluviosa';
   if (cl === 'alta') return 'Semana más lluviosa que lo normal';
   if (cl === 'baja') return 'Semana con poca lluvia';
@@ -277,30 +299,31 @@ const traer = p => window.DATOS ? DATOS.fetch(p, {cache: 'no-cache'}) : fetch(p,
  // Lista día por día: fecha, barra y mm (serie principal) y una segunda columna (ciudad).
  // La fila del día que muestra el mapa queda resaltada.
  function listaDias(n, serie, nombre, serie2, nombre2) {
-  const v = serie.slice(0, n), pv = serie2 ? serie2.slice(0, n) : [];
+  const v = serie.slice(O, F + 1), pv = serie2 ? serie2.slice(O, F + 1) : [];
   const mx = Math.max(5, ...v.map(x => x || 0), ...pv.map(x => x || 0));
   return '<ol class="pron-dias con-pilar">' +
    '<li class="cab"><span></span><span>' + nombre + '</span><span>' + (nombre2 || '') + '</span></li>' +
-   v.map((x, i) => {
-    const iso = P.dias[i], et = etiqueta(i);
+   v.map((x, j) => {
+    const i = O + j, iso = P.dias[i], et = etiqueta(i);
     return '<li data-d="' + i + '" tabindex="0" role="button" aria-label="Ver ' + fDia(iso) + ' ' + fCorta(iso) + ' en el mapa">' +
      '<span class="d"><b>' + (et || cap(fDiaC(iso))) + '</b> ' + fCorta(iso) + '</span>' +
      '<span class="b"><i style="width:' + Math.max(2, (x || 0) / mx * 100).toFixed(0) + '%"></i><em>' + mm(x) + ' mm</em></span>' +
-     '<span class="p">' + (serie2 ? mm(pv[i]) + ' mm' : '') + '</span></li>';
+     '<span class="p">' + (serie2 ? mm(pv[j]) + ' mm' : '') + '</span></li>';
    }).join('') + '</ol>';
  }
+ const nDias = () => F - O === 6 ? 'próximos 7 días' : 'próximos ' + (F - O + 1) + ' días';
  function tarjeta() {
   const c = P.cuenca, body = $('#pronCardBody');
   let h = '';
   if (tab === 'paraguay') {
-   const py = P.paraguay || c;
-   h = '<span class="pron-tag">Para Paraguay · próximos 7 días</span><h3>' + titulo(py, 7) + '</h3>' +
-    '<p class="pron-tot"><b>' + mm(py.acum['7']) + ' mm</b> en promedio en todo el país ' + pill(py.clase['7'], py.pct_normal['7']) + '</p>' +
+   const py = P.paraguay || c, s = semana(py);
+   h = '<span class="pron-tag">Para Paraguay · ' + nDias() + '</span><h3>' + titulo(s.clase) + '</h3>' +
+    '<p class="pron-tot"><b>' + mm(s.tot) + ' mm</b> en promedio en todo el país ' + pill(s.clase, s.pct) + '</p>' +
     listaDias(7, py.diario, 'Paraguay (promedio)', P.asuncion && P.asuncion.diario, 'Asunción') +
     '<p class="pron-say">mm de lluvia por día: promedio sobre todo el territorio paraguayo y en la celda de 5 km de Asunción.</p>';
   } else {
    const e = ((N && N.estaciones) || []).find(s => s.id === 'pilar'), ms = (e && e.mediciones) || [];
-   let cab = '<span class="pron-tag">Para Pilar · próximos 7 días</span>';
+   let cab = '<span class="pron-tag">Para Pilar · ' + nDias() + '</span>';
    if (!ms.length) cab += '<h3>Lluvia prevista para Pilar y la cuenca</h3>';
    else {
     const u = ms[0], prev = ms[1], viejo = ms[Math.min(ms.length - 1, 4)];
@@ -309,7 +332,7 @@ const traer = p => window.DATOS ? DATOS.fetch(p, {cache: 'no-cache'}) : fetch(p,
     const tasa = (u.nivel_m - viejo.nivel_m) * 100 / nd;
     const arriba = ['asuncion', 'alberdi'].map(id => ((N && N.estaciones) || []).find(s => s.id === id)).filter(s => s && s.mediciones && s.mediciones.length > 1)
      .map(s => { const a = s.mediciones, k = Math.min(a.length - 1, 4), d = Math.max(1, Math.round((iso2d(a[0].fecha) - iso2d(a[k].fecha)) / 864e5)); return (a[0].nivel_m - a[k].nivel_m) * 100 / d; });
-    const tA = arriba.length ? arriba.reduce((x, y) => x + y, 0) / arriba.length : 0, cl7 = c.clase['7'];
+    const tA = arriba.length ? arriba.reduce((x, y) => x + y, 0) / arriba.length : 0, cl7 = semana(c).clase;
     const head = tasa >= 3 ? 'El río en Pilar sigue subiendo' : tasa <= -3 ? 'El río en Pilar está bajando' : 'El río en Pilar está estable';
     const sigue = tA >= 3 ? (cl7 === 'alta' || cl7 === 'muy_alta' ? 'Aguas arriba también sube y en la cuenca se espera más lluvia que lo normal.' : 'Aguas arriba también sube.')
      : tA <= -3 ? (cl7 === 'baja' ? 'Aguas arriba baja y en la cuenca se espera poca lluvia.' : 'Aguas arriba el río baja.') : 'Aguas arriba el río está estable.';
@@ -342,13 +365,22 @@ const traer = p => window.DATOS ? DATOS.fetch(p, {cache: 'no-cache'}) : fetch(p,
    }
    const nuevo = !P || p.emision !== P.emision;
    P = p;
-   $('#pronMeta').textContent = 'Pronóstico emitido el ' + fCorta(p.emision) + ' · CHIRPS-GEFS (UCSB)';
-   if (!nuevo && G) { tarjeta(); return; }
+   const corrida = ventana();
+   const atraso = Math.round((iso2d(hoyPY()) - iso2d(p.emision)) / 864e5);
+   $('#pronMeta').textContent = 'Pronóstico emitido el ' + fCorta(p.emision) + ' · CHIRPS-GEFS (UCSB)' +
+    (atraso >= 2 ? ' · Es la última corrida publicada: el CHC no publicó corridas nuevas desde entonces.' : '');
+   if (O > P.dias.length - 1) {   // la última corrida ya no tiene días por delante
+    pausar();
+    $('#pronCardBody').innerHTML = '<span class="pron-tag">Pronóstico de lluvia</span><h3>Sin pronóstico vigente</h3>' +
+     '<p class="pron-say">La última corrida publicada por el CHC (UCSB) es del ' + fCorta(p.emision) + ' y ya no cubre los próximos días.</p>';
+    return;
+   }
+   if (!nuevo && G) { if (corrida) elegir(tab, false); else tarjeta(); return; }
    cargarGrilla(p.grilla, p.emision).then(g => {
     G = g; root.classList.remove('is-loading');
     LIMITE = g.bounds; mapa.setMaxBounds(LIMITE); limitarZoom();
     elegir(tab, false);
-    if (reducir) irA(0);
+    if (reducir) irA(O);
    }).catch(() => { $('#pronCuando').textContent = 'No se pudo cargar el mapa de lluvia'; });
   });
  }
