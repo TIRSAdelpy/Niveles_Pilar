@@ -1,6 +1,11 @@
 name: Actualizar los niveles y el pronóstico de Pilar
 on:
   schedule:
+    # 05:00 de Paraguay: corrida principal.
+    - cron: '0 5 * * *'
+      timezone: America/Asuncion
+    # 09:00 de respaldo: si a las 5 la DMH todavía no había cargado la lectura del día,
+    # esta la toma. Si no hay nada nuevo, no hace commit.
     - cron: '0 9 * * *'
       timezone: America/Asuncion
   workflow_dispatch:
