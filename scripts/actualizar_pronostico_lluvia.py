@@ -57,6 +57,19 @@ GDAL_ENV = dict(
 )
 
 
+class ServidorNoResponde(Exception):
+    """El servidor del CHC no contestó después de los reintentos. No es un error nuestro:
+    se avisa y se vuelve a intentar en la próxima corrida (2 horas)."""
+
+
+def aviso(msg):
+    """Mensaje amarillo en la pestaña Actions de GitHub (no marca el workflow como fallido)."""
+    print(f"::warning title=Pronóstico de lluvia::{msg}", flush=True)
+
+
+DIAS_AVISO_SIN_EMISION = 2  # si la última emisión guardada es más vieja que esto, se avisa
+
+
 class Fuente:
     """Servidor del CHC o, para pruebas, una carpeta local con la misma estructura."""
 
@@ -68,23 +81,23 @@ class Fuente:
             p = self.local / rel
             return sorted(x.name for x in p.iterdir()) if p.is_dir() else None
         req = urllib.request.Request(BASE_URL + rel, headers={"User-Agent": UA})
+        ultimo = None
         for intento in range(3):
             try:
                 with urllib.request.urlopen(req, timeout=60) as r:
                     html = r.read().decode("utf-8", "replace")
                 return sorted(set(re.findall(r'href="(c3g_[0-9.]+\.tif)"', html)))
             except urllib.error.HTTPError as e:
-                if e.code == 404:
+                if e.code == 404:  # la carpeta de esa emisión todavía no existe
                     return None
-                if e.code in (429, 500, 502, 503, 504) and intento < 2:
-                    time.sleep(30 * (intento + 1))
-                    continue
-                raise
-            except urllib.error.URLError:
-                if intento < 2:
-                    time.sleep(30 * (intento + 1))
-                    continue
-                raise
+                ultimo = f"HTTP {e.code}"
+            except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+                # sin respuesta, conexión cortada, tiempo agotado… (antes esto terminaba el workflow en rojo)
+                ultimo = f"{type(e).__name__}: {getattr(e, 'reason', e)}"
+            if intento < 2:
+                print(f"  el servidor del CHC no respondió ({ultimo}); reintento en {30 * (intento + 1)} s …", flush=True)
+                time.sleep(30 * (intento + 1))
+        raise ServidorNoResponde(ultimo)
 
     def raster(self, rel):
         return str(self.local / rel) if self.local else BASE_URL + rel
@@ -308,8 +321,15 @@ def main():
         print(f"Sin novedades: la emisión {ultima} ya está procesada.")
         return 0
 
+    sin_respuesta = False
     for emision in candidatas:
-        nombres = fuente.listar(rel_diaria(emision))
+        try:
+            nombres = fuente.listar(rel_diaria(emision))
+        except ServidorNoResponde as e:
+            aviso(f"El servidor del CHC (UCSB) no respondió al buscar la emisión {emision} ({e}). "
+                  "Se reintenta en la próxima corrida.")
+            sin_respuesta = True
+            break  # si no contesta para una fecha, tampoco va a contestar para la otra
         if not nombres or len([n for n in nombres if n.startswith("c3g_")]) < N_DIAS:
             print(f"Emisión {emision}: todavía no está completa en el servidor.")
             continue
@@ -335,6 +355,12 @@ def main():
 
     if ultima:
         print(f"Sin emisión nueva disponible; se mantiene la {ultima}.")
+        atraso = (datetime.now(timezone.utc).date() - date.fromisoformat(ultima)).days
+        if atraso > DIAS_AVISO_SIN_EMISION:
+            aviso(f"La última emisión guardada es del {ultima} ({atraso} días). "
+                  "El CHC no publicó emisiones nuevas desde entonces; la página sigue mostrando esa.")
+        return 0
+    if sin_respuesta:
         return 0
     print("ERROR: no se pudo obtener ninguna emisión.")
     return 2
