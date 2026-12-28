@@ -1,6 +1,6 @@
 'use strict';
 /* Barra "Niveles medidos · DMH": una fila compacta con las 6 estaciones.
-   Lee data/niveles_dmh.json (lo actualiza solo el workflow de GitHub todos los días a las 9:00). */
+   Lee data/niveles_dmh.json (lo actualiza solo el workflow de GitHub todos los días a las 5:00, con respaldo a las 9:00). */
 (function () {
  const URL_DATOS = 'data/niveles_dmh.json', REFRESCO_MS = 15 * 60 * 1000, TZ = 'America/Asuncion';
  const grid = document.getElementById('dmhGrid'), meta = document.getElementById('dmhMeta');

@@ -17,7 +17,7 @@ Página informativa del nivel del río Paraguay en el puerto de Pilar, previsió
 ## Lo que se actualiza solo (GitHub Actions)
 
 ### Niveles y previsión de Pilar — `.github/workflows/actualizar-niveles.yml`
-Todos los días a las 9:00 (hora de Paraguay):
+Todos los días a las 5:00 (hora de Paraguay), con una corrida de respaldo a las 9:00 por si la DMH todavía no cargó la lectura del día:
 1. `scripts/actualizar_niveles_dmh.py` lee las 6 estaciones de la DMH (Pilar, Asunción, Alberdi, Paso de Patria, Villa Florida y Pozo Hondo) y guarda `data/niveles_dmh.json` (últimas 8 lecturas) y `data/historial_dmh.csv` (todas las lecturas, se acumula).
 2. `scripts/pronosticar_pilar.py` recalcula la previsión de 7 días (P10, P50, P90) con `data/base_pilar_2026.csv` + el historial, y guarda `data/pronostico_pilar.json`.
 
