@@ -1,13 +1,9 @@
 name: Actualizar los niveles y el pronóstico de Pilar
 on:
   schedule:
-    # 05:00 de Paraguay: corrida principal.
-    - cron: '0 5 * * *'
-      timezone: America/Asuncion
-    # 09:00 de respaldo: si a las 5 la DMH todavía no había cargado la lectura del día,
-    # esta la toma. Si no hay nada nuevo, no hace commit.
-    - cron: '0 9 * * *'
-      timezone: America/Asuncion
+    # Cada hora, a los :47 (lejos del :17 del workflow de lluvia y de la hora en punto,
+    # cuando GitHub está más cargado). Si la DMH no publicó nada nuevo, no hace commit.
+    - cron: '47 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -37,5 +33,9 @@ jobs:
           git add -- data/niveles_dmh.json data/historial_dmh.csv data/pronostico_pilar.json
           if git diff --cached --quiet; then exit 0; fi
           git -c 'user.name=github-actions[bot]' -c 'user.email=41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Actualizar niveles y pronóstico de Pilar'
-          git pull --rebase origin main
-          git push origin HEAD:main
+          # Si justo el workflow de lluvia subió algo, se trae y se reintenta (hasta 5 veces).
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            echo "El push falló (intento $i); reintento en $((i * 10)) s"; sleep $((i * 10))
+          done
+          exit 1
