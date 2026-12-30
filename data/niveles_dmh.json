@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-30T21:40:00Z",
+ "actualizado": "2026-12-30T22:26:51Z",
  "fuente": "Dirección de Meteorología e Hidrología (DMH)",
  "fuente_url": "https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php",
  "zona_horaria": "America/Asuncion",
@@ -11,7 +11,7 @@
    "rio": "Río Paraguay",
    "codigo": "2000086255",
    "url": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086255",
-   "estado": "error",
+   "estado": "ok",
    "ultima_fecha": "2026-12-30",
    "mediciones": [
     {
@@ -47,7 +47,7 @@
      "nivel_m": 8.81
     }
    ],
-   "error": "URLError: <urlopen error timed out>"
+   "error": null
   },
   {
    "id": "asuncion",
@@ -55,7 +55,7 @@
    "rio": "Río Paraguay",
    "codigo": "2000086218",
    "url": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086218",
-   "estado": "error",
+   "estado": "ok",
    "ultima_fecha": "2026-12-30",
    "mediciones": [
     {
@@ -91,7 +91,7 @@
      "nivel_m": 8.82
     }
    ],
-   "error": "URLError: <urlopen error timed out>"
+   "error": null
   },
   {
    "id": "alberdi",
@@ -99,7 +99,7 @@
    "rio": "Río Paraguay",
    "codigo": "2000086254",
    "url": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086254",
-   "estado": "error",
+   "estado": "ok",
    "ultima_fecha": "2026-12-30",
    "mediciones": [
     {
@@ -135,7 +135,7 @@
      "nivel_m": 9.56
     }
    ],
-   "error": "URLError: <urlopen error timed out>"
+   "error": null
   },
   {
    "id": "paso-de-patria",
@@ -193,7 +193,7 @@
     {
      "fecha": "2026-12-30",
      "nivel_m": 5.44,
-     "precip_mm": 11.9
+     "precip_mm": 15.2
     },
     {
      "fecha": "2026-12-29",
