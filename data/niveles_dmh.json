@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-30T19:38:37Z",
+ "actualizado": "2026-12-30T20:38:58Z",
  "fuente": "Dirección de Meteorología e Hidrología (DMH)",
  "fuente_url": "https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php",
  "zona_horaria": "America/Asuncion",
@@ -187,7 +187,7 @@
    "rio": "Río Tebicuary",
    "codigo": "2000086260",
    "url": "https://www.meteorologia.gov.py/nivel-rio/vermas_diario.php?code=2000086260",
-   "estado": "ok",
+   "estado": "error",
    "ultima_fecha": "2026-12-30",
    "mediciones": [
     {
@@ -231,7 +231,7 @@
      "precip_mm": 0.0
     }
    ],
-   "error": null
+   "error": "URLError: <urlopen error timed out>"
   },
   {
    "id": "pozo-hondo",
@@ -239,7 +239,7 @@
    "rio": "Río Pilcomayo",
    "codigo": "2000086067",
    "url": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086067",
-   "estado": "ok",
+   "estado": "error",
    "ultima_fecha": "2026-12-29",
    "mediciones": [
     {
@@ -275,7 +275,7 @@
      "nivel_m": 3.19
     }
    ],
-   "error": null
+   "error": "URLError: <urlopen error timed out>"
   }
  ]
 }
