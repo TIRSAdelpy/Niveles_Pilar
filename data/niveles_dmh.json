@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2027-01-01T16:31:35Z",
+ "actualizado": "2027-01-02T00:20:30Z",
  "fuente": "Dirección de Meteorología e Hidrología (DMH)",
  "fuente_url": "https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php",
  "zona_horaria": "America/Asuncion",
@@ -192,7 +192,7 @@
    "mediciones": [
     {
      "fecha": "2027-01-01",
-     "nivel_m": 5.36,
+     "nivel_m": 5.35,
      "precip_mm": 0.0
     },
     {
